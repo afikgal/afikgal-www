@@ -1,0 +1,10 @@
+{
+  "name": "crazy-race",
+  "private": true,
+  "scripts": {
+    "assets": "node tools/make-assets.js",
+    "test": "node --test --test-concurrency=1 tests/engine.test.js tests/questions.test.js tests/svgtools.test.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e.test.js",
+    "test:all": "node --test --test-concurrency=1 tests/*.test.js"
+  }
+}
