@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>History links</title>
-<meta name="claude:search" content="A two-player split-screen 3D golf game with US history questions. Before every shot, each player solves a hangman-style word that answers a history question, then drags back to aim and hit. Each player picks a ball color, with an optional stripe in a second color, but no green. Three random holes, letter hints, a one-line explanation of each answer, golf scoring that pays gold, and a shop with better balls and a cheat. Realistic green golf course look with white scoreboard panels. Also: golf trivia, history hangman, educational mini golf for grade 5.">
+<meta name="claude:search" content="A two-player split-screen 3D golf game with US history questions. Before every shot, each player solves a hangman-style word that answers a history question, then drags back to aim and hit. Each player picks a ball color, with an optional stripe in a second color, but no green. Three random holes, written clues and letter hints, a one-line explanation of each answer, golf scoring that pays gold, and a shop with better balls and a cheat. Realistic green golf course look with white scoreboard panels. Also: golf trivia, history hangman, educational mini golf for grade 5.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
 <style>
@@ -56,13 +56,14 @@ fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;g
 #msg{font-weight:700;color:var(--red)}
 </style>
 <section id="start"><form id="setup" autocomplete="off">
-<div><h1>History links</h1><p>Solve a history word with no hints and you get two hits. Use a hint and you get one. Miss it and you get another word. The most gold after three holes wins.</p></div>
+<div><h1>History links</h1><p>Solve a history word with no hints and you get two hits. Use a clue or a letter hint and you get one. Miss it and you get another word. The most gold after three holes wins.</p></div>
 <div class="two">
 <fieldset><label>Player 1<input type="text" id="name0" maxlength="12" value="Player 1"></label><div class="seg"><label><input type="radio" name="lv0" id="kid0" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv0" id="adult0" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball0"></div><p class="note" id="note0" role="status"></p><p class="keys">Touch or mouse on your half. Keys: W A S D and Space, E for a hint, Q to cheat.</p></fieldset>
 <fieldset class="b"><label>Player 2<input type="text" id="name1" maxlength="12" value="Player 2"></label><div class="seg"><label><input type="radio" name="lv1" id="kid1" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv1" id="adult1" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball1"></div><p class="note" id="note1" role="status"></p><p class="keys">Touch or mouse on your half. Keys: arrows and Enter, . for a hint, / to cheat.</p></fieldset>
 </div>
 <p id="msg" role="alert" hidden></p>
 <button id="go" disabled>Loading the course</button>
+<p class="keys">History facts checked against <a href="https://openstax.org/details/books/us-history">OpenStax US History</a> and Wikipedia.</p>
 </form></section>
 <style>
 .hud{display:flex;flex-wrap:wrap;gap:2px 11px;align-items:baseline;padding:7px 12px;background:var(--p);color:#fff;font-size:14px}
@@ -80,7 +81,8 @@ fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;g
 .pips{display:flex;gap:4px;flex:none}.pips i{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 35%,#c6cfc6);border:1px solid #6d7f70}.pips i.x{background:var(--red);border-color:var(--red)}
 .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:4px}
 .letters button{min-height:40px;padding:0;font-size:20px;background:#e3ebdf;color:var(--ink)}
-.letters .hint{grid-column:span 2;background:var(--p);color:#fff;font:700 14px/1 'Public Sans',sans-serif;white-space:nowrap}.letters .hint:disabled{background:#eff2ec;color:#66756a;opacity:1}
+.letters .hint{grid-column:span 2;background:var(--p);color:#fff;font:700 13px/1 'Public Sans',sans-serif;white-space:nowrap}.letters .hint:disabled{background:#eff2ec;color:#66756a;opacity:1}
+.ask .clue{font-weight:400;font-size:15px;background:#fff3c4;border-radius:6px;padding:6px 10px}
 .why{display:grid;gap:10px}.ask .why p{font-weight:400;font-size:17px}.why button{background:var(--p)}
 .letters button.cur{box-shadow:inset 0 0 0 3px var(--p)}
 .letters button.ok{background:#1f7a3d;color:#fff;opacity:1}.letters button.no{background:none;color:#8b988d;text-decoration:line-through;opacity:1}

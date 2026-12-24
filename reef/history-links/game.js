@@ -68,12 +68,12 @@
     const q = P[p]; if (q.strokes >= G.CAP) return finish(p, false);
     q.phase = 'ask'; q.q = draw1(q.level); q.used = new Set(); q.wrong = 0; q.hints = 0; q.cur = 0; q.timer = 0; aimSetup(p); q.power = 0; S.aimMarks(p, null); S.grassAt(p, q.ball);
     ui[p].low.className = 'low sheet ask';
-    ui[p].low.innerHTML = `<p>${esc(q.q.q)}</p><div class="row"><div class="blanks" aria-label="Answer, ${q.q.a.length} letters">${[...q.q.a].map(() => '<i></i>').join('')}</div><div class="pips" role="img">${'<i></i>'.repeat(WRONG_MAX)}</div></div><div class="letters">${LETTERS.map(l => `<button type="button" data-l="${l}">${l}</button>`).join('')}<button type="button" class="hint" data-hint></button></div>`;
+    ui[p].low.innerHTML = `<p>${esc(q.q.q)}</p><p class="clue" hidden></p><div class="row"><div class="blanks" aria-label="Answer, ${q.q.a.length} letters">${[...q.q.a].map(() => '<i></i>').join('')}</div><div class="pips" role="img">${'<i></i>'.repeat(WRONG_MAX)}</div></div><div class="letters">${LETTERS.map(l => `<button type="button" data-l="${l}">${l}</button>`).join('')}<button type="button" class="hint" data-hint></button></div>`;
     if (q.streak >= 2) { q.used.add(hintLetter(q)); say(p, 'One letter free', 'This word starts with some help.'); } else say(p, q.streak ? 'Try another word' : '');
     paintAsk(p);
   }
   const missing = q => [...new Set(q.q.a)].filter(c => !q.used.has(c)), hintLetter = q => { const m = missing(q); return m[Math.random() * m.length | 0]; };
-  function hint(p) { const q = P[p]; if (q.phase !== 'ask' || q.hints >= HINTS || missing(q).length < 2) return; q.hints++; q.used.add(hintLetter(q)); snd.good(); paintAsk(p); }
+  function hint(p) { const q = P[p]; if (q.phase !== 'ask' || q.hints >= HINTS || (q.hints && missing(q).length < 2)) return; if (q.hints++) q.used.add(hintLetter(q)); snd.good(); paintAsk(p); }
   function told(p, ok) { // the answer, a one-line explanation, then a tap to go on
     const q = P[p]; q.phase = 'told'; q.timer = .45; q.hits = ok ? (q.hints ? 1 : 2) : 0; q.streak = ok ? 0 : q.streak + 1; if (!ok) q.missed.push(q.q);
     say(p, ok ? (q.hits === 2 ? 'Two hits' : 'One hit') : 'Not this time', ok ? (q.hits === 2 ? 'Solved with no hints' : 'Solved with a hint') : 'No stroke added. You get another word.'); paintAsk(p, !ok);
@@ -83,7 +83,8 @@
   function paintAsk(p, reveal) {
     const q = P[p], L = ui[p].low; [...L.querySelectorAll('.blanks i')].forEach((e, i) => { const c = q.q.a[i], on = q.used.has(c); e.textContent = on || reveal ? c : ''; e.className = !on && reveal ? 'miss' : ''; });
     const pips = L.querySelector('.pips');[...pips.children].forEach((e, i) => e.className = i < q.wrong ? 'x' : ''); pips.setAttribute('aria-label', `${WRONG_MAX - q.wrong} wrong letters left`);
-    const hb = L.querySelector('.hint'); if (hb) { const left = HINTS - q.hints; hb.textContent = left ? `Hint (${left})` : 'No hints'; hb.disabled = !left || missing(q).length < 2; }
+    const hb = L.querySelector('.hint'); if (hb) { hb.textContent = ['Get a clue', 'Get a letter', 'No hints'][q.hints]; hb.disabled = q.hints >= HINTS || (q.hints > 0 && missing(q).length < 2); }
+    const cl = L.querySelector('.clue'); if (cl.hidden && q.hints) { cl.hidden = false; cl.textContent = 'Clue: ' + q.q.clue; }
     [...L.querySelectorAll('[data-l]')].forEach((b, i) => { const u = q.used.has(LETTERS[i]); b.disabled = u || q.phase !== 'ask'; b.className = (u ? (q.q.a.includes(LETTERS[i]) ? 'ok' : 'no') : '') + (hasMouse && i === q.cur && q.phase === 'ask' ? ' cur' : ''); });
     hud(p);
   }
