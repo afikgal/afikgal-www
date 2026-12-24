@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>History links</title>
+<meta name="claude:search" content="A two-player split-screen 3D golf game with US history questions. Before every shot, each player solves a hangman-style word that answers a history question, then drags back to aim and hit. Each player picks a ball color, with an optional stripe in a second color, but no green. Three random holes, letter hints, a one-line explanation of each answer, golf scoring that pays gold, and a shop with better balls and a cheat. Realistic green golf course look with white scoreboard panels. Also: golf trivia, history hangman, educational mini golf for grade 5.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14301f;--paper:#fbfcf8;--line:#cbd6c8;--deep:#10301f;--red:#c3261c;--gold:#8f5c00;--p:#c3261c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep)}
+body{color:var(--ink);font:16px/1.45 'Public Sans',system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+h1,h2,h3,.num,.blanks,.letters button{font-family:'Zilla Slab',Rockwell,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:6px;min-height:44px;padding:8px 16px;font-weight:700;background:var(--ink);color:#fff;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #e8a200;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#bar{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 6px 0 16px;background:var(--deep);color:#fff}
+#bar h2{font-size:20px;white-space:nowrap}#bar span{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar button{background:none;font-weight:600;font-size:14px;padding:8px 10px}
+#stage{position:relative;overflow:hidden;background:#9fc4dd}
+#stage>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#halves{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;pointer-events:none}
+#stage.stack #halves{grid-template-columns:none;grid-template-rows:repeat(2,minmax(0,1fr))}
+.half{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.half.b{--p:#1d57b8}
+</style></head><body>
+<div id="bar"><h2>History links</h2><span id="where">Two players, three holes, one screen</span><button id="mute" aria-pressed="false">Sound on</button></div>
+<main id="stage">
+<canvas id="gl" aria-label="3D golf course, split into one view for each player"></canvas>
+<div id="halves" hidden></div>
+<style>
+#start,#final{position:absolute;inset:0;overflow:auto;display:grid;align-items:end;padding:16px;background:linear-gradient(#10301f00 20%,#10301fb0)}
+#start form,#final>div{background:var(--paper);border-radius:10px;padding:clamp(16px,3vw,28px);width:100%;max-width:980px;margin:auto auto 0;display:grid;gap:18px}
+#start h1,#final h1{font-size:clamp(34px,6vw,52px)}
+#start p{margin:6px 0 0;max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+fieldset{border:0;border-top:5px solid var(--p);background:#eef3ea;padding:12px 14px 14px;margin:0;display:grid;gap:10px}
+fieldset.b{--p:#1d57b8}
+fieldset label{font-weight:600;font-size:14px;display:grid;gap:4px}
+input[type=text]{font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #7d9180;border-radius:6px;background:#fff;width:100%;user-select:text;-webkit-user-select:text}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg label{display:block;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;border:1px solid #7d9180;border-radius:6px;background:#fff;text-align:center;font-size:14px}
+.seg input:checked+span{background:var(--p);border-color:var(--p);color:#fff}.seg input:focus-visible+span{outline:3px solid #e8a200;outline-offset:2px}
+.keys{font-size:14px;margin:0}
+fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;gap:8px}.ball canvas{position:absolute;right:12px;top:10px;width:68px;height:68px}
+.sw{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.sw>b{flex:0 0 100%;font-size:14px;font-weight:600}
+.sw button,.sw label{display:block;position:relative;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid #7d9180;background:var(--c);cursor:pointer}
+.sw button.none{background:linear-gradient(135deg,#fff 46%,var(--red) 47% 53%,#fff 54%)}
+.sw label{background:conic-gradient(#e33,#fc3,#3b5,#3bf,#63d,#e3a,#e33)}.sw label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sw .on{box-shadow:0 0 0 2px #eef3ea,0 0 0 5px var(--p)}.sw label:focus-within{outline:3px solid #e8a200;outline-offset:2px}
+.note{margin:0;font-size:14px;font-weight:600;color:var(--red)}.note:empty{display:none}
+#go{font-size:20px;min-height:54px}
+#msg{font-weight:700;color:var(--red)}
+</style>
+<section id="start"><form id="setup" autocomplete="off">
+<div><h1>History links</h1><p>Solve a history word with no hints and you get two hits. Use a hint and you get one. Miss it and you get another word. The most gold after three holes wins.</p></div>
+<div class="two">
+<fieldset><label>Player 1<input type="text" id="name0" maxlength="12" value="Player 1"></label><div class="seg"><label><input type="radio" name="lv0" id="kid0" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv0" id="adult0" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball0"></div><p class="note" id="note0" role="status"></p><p class="keys">Touch or mouse on your half. Keys: W A S D and Space, E for a hint, Q to cheat.</p></fieldset>
+<fieldset class="b"><label>Player 2<input type="text" id="name1" maxlength="12" value="Player 2"></label><div class="seg"><label><input type="radio" name="lv1" id="kid1" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv1" id="adult1" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball1"></div><p class="note" id="note1" role="status"></p><p class="keys">Touch or mouse on your half. Keys: arrows and Enter, . for a hint, / to cheat.</p></fieldset>
+</div>
+<p id="msg" role="alert" hidden></p>
+<button id="go" disabled>Loading the course</button>
+</form></section>
+<style>
+.hud{display:flex;flex-wrap:wrap;gap:2px 11px;align-items:baseline;padding:7px 12px;background:var(--p);color:#fff;font-size:14px}
+.hud b{font:700 20px/1.1 'Zilla Slab',Georgia,serif}.hud span{white-space:nowrap}.hud .who{flex:1 1 60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map{position:absolute;right:8px;top:48px;border-radius:6px;opacity:.94}
+.toast{position:absolute;left:10px;right:96px;top:62px;font:700 24px/1.1 'Zilla Slab',Georgia,serif;color:#fff;text-shadow:0 1px 5px #06180e,0 0 2px #06180e}
+.toast small{display:block;font:600 15px/1.35 'Public Sans',sans-serif;margin-top:4px}
+.sheet{position:relative;z-index:1;pointer-events:auto;background:var(--paper);padding:12px 12px 14px;border-top:5px solid var(--p);max-height:calc(100% - 44px);overflow:auto}
+.ask{display:grid;gap:9px}
+.ask p{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.blanks{display:flex;gap:4px;flex:1;max-width:460px}
+.blanks i{flex:1 1 0;max-width:34px;font-style:normal;font-size:clamp(18px,2.3vw,28px);text-align:center;border-bottom:3px solid var(--ink);min-height:1.25em;line-height:1.2}
+.blanks i.miss{color:var(--red)}
+.pips{display:flex;gap:4px;flex:none}.pips i{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 35%,#c6cfc6);border:1px solid #6d7f70}.pips i.x{background:var(--red);border-color:var(--red)}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:4px}
+.letters button{min-height:40px;padding:0;font-size:20px;background:#e3ebdf;color:var(--ink)}
+.letters .hint{grid-column:span 2;background:var(--p);color:#fff;font:700 14px/1 'Public Sans',sans-serif;white-space:nowrap}.letters .hint:disabled{background:#eff2ec;color:#66756a;opacity:1}
+.why{display:grid;gap:10px}.ask .why p{font-weight:400;font-size:17px}.why button{background:var(--p)}
+.letters button.cur{box-shadow:inset 0 0 0 3px var(--p)}
+.letters button.ok{background:#1f7a3d;color:#fff;opacity:1}.letters button.no{background:none;color:#8b988d;text-decoration:line-through;opacity:1}
+.aim{padding:10px 12px;display:flex;gap:10px;align-items:center;background:linear-gradient(#06180e00,#06180ecc);color:#fff}
+.aim div{flex:1;font-size:15px;text-shadow:0 1px 3px #06180e}.aim b{display:block;font:700 22px/1.1 'Zilla Slab',Georgia,serif}
+.aim button{pointer-events:auto;background:#fff;color:var(--ink);font-size:14px}
+.card{display:grid;gap:10px}
+.card h3{font-size:28px}.card p{margin:0;font-size:15px}
+.shop{display:grid;gap:6px}
+.shop button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;text-align:left;background:#e3ebdf;color:var(--ink);padding:7px 12px}
+.shop button small{font-weight:400;font-size:13px;grid-column:1}.shop button em{font:700 20px/1 'Zilla Slab',Georgia,serif;color:var(--gold);grid-row:1/3;grid-column:2;align-self:center}
+.shop button.cur{box-shadow:inset 0 0 0 3px var(--p)}.shop .ready{display:block;text-align:center;background:var(--p);color:#fff}
+.shop button:disabled{opacity:1;color:#66756a;background:#eff2ec}.shop button:disabled em{color:#66756a}
+.shop .ready:disabled{background:#66756a;color:#fff}
+</style>
+<style>
+#final{align-items:start;background:#10301f99}#final>div{margin:auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child{text-align:left}
+td.u{color:var(--red);font-weight:700}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sums div{border-top:5px solid var(--p);padding-top:8px}.sums .b{--p:#1d57b8}.sums .num{font-size:40px;color:var(--gold);display:block}
+#words ul{margin:6px 0 0;padding-left:20px;columns:2 260px;font-size:15px}#words li{break-inside:avoid;margin-bottom:5px}
+</style>
+<section id="final" hidden><div><div><h1 id="won"></h1><p id="how"></p></div><div class="sums" id="sums"></div><div class="scroll"><table id="table"></table></div><div id="words"></div><button id="again">Play again</button></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="questions.js"></script>
+<script src="engine.js"></script>
+<script src="balls.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body></html>
