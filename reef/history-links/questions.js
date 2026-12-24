@@ -16,7 +16,7 @@ HUDSON|Which English explorer named Henry gave his name to a New York river?|He 
 FLORIDA|Which land did Juan Ponce de León name and claim for Spain in 1513?|He named it for the Spanish Easter season, Pascua Florida.
 TOTEM|What kind of tall carved pole is made by peoples of the Pacific Northwest?|The carvings tell a family's history and stories.
 JAMESTOWN|What was the first permanent English settlement in America, started in 1607?|It was named for King James I and nearly failed from hunger.
-ROANOKE|Which island was home to the "Lost Colony"?|Its settlers vanished, leaving only the carved word "Croatoan".
+ROANOKE|Which island was home to the "Lost Colony"?|Its settlers vanished, leaving the word "Croatoan" carved on a post.
 MAYFLOWER|Which ship carried the Pilgrims to America in 1620?|About 100 passengers spent 66 days crossing the Atlantic.
 PLYMOUTH|Which colony did the Pilgrims start in Massachusetts in 1620?|About half the settlers died in the first winter.
 PILGRIMS|What do we call the settlers who sailed on the Mayflower?|They left England to worship in their own way.
@@ -35,7 +35,7 @@ APPRENTICE|What was a young person called who learned a trade by working for a m
 BLACKSMITH|Which colonial worker heated and hammered iron into tools?|Every town needed one for nails, tools and horseshoes.
 MARYLAND|Which colony was founded as a safe place for Catholics?|Lord Baltimore's family started it in 1634.
 SLAVERY|What was the cruel system of owning people and forcing them to work without pay?|It lasted in America from the 1600s until 1865.
-DUTCH|People from the Netherlands settled New York first. What are they called?|They called it New Amsterdam until England took it in 1664.
+DUTCH|People from the Netherlands started a colony where New York is now. What are they called?|They called it New Amsterdam until England took it in 1664.
 COLONY|What do you call a place that is ruled by a faraway country?|Britain's colonies had to follow laws made in London.
 TEA|What did angry colonists dump into Boston Harbor in 1773?|They were protesting a tax they had no vote on.
 STAMP|Which 1765 act put a tax on paper goods in the colonies?|Colonists cried "No taxation without representation!"
@@ -61,7 +61,7 @@ DELAWARE|Which icy river did Washington cross on Christmas night in 1776?|His su
 TREATY|What is a formal agreement between nations called?|The 1783 Treaty of Paris ended the Revolution.
 PAINE|Which writer named Thomas wrote the pamphlet "Common Sense"?|His pamphlet convinced many colonists to choose independence.
 ADAMS|What was the last name of John, the second president?|He was also the first president to live in the White House.
-ROSS|Which Betsy is said, in legend, to have sewn the first American flag?|There is no solid proof, but her family told the story.
+ROSS|Which Betsy is said, in legend, to have sewn the first American flag?|There is no solid proof. Her grandson made the story public in 1870.
 GEORGE|What was the first name of the British king during the Revolution?|King George III ruled Britain for almost 60 years.
 MILITIA|What is a group of citizens who train as soldiers for emergencies?|Farmers and shopkeepers trained together on village greens.
 BOYCOTT|What is it called when people refuse to buy something as a protest?|Colonists stopped buying British cloth and tea.
@@ -89,11 +89,11 @@ MISSISSIPPI|Which great river formed the western border of the US in 1783?|Farme
 CANAL|What kind of man-made waterway linked the Hudson River to Lake Erie in 1825?|It made moving goods much cheaper and helped New York City grow.
 COTTON|The gin invented in 1793 pulled seeds out of which crop?|It made cotton so profitable that slavery spread.
 WHITNEY|Which inventor named Eli is known for the cotton gin?|His machine cleaned cotton far faster than hands could.
-FULTON|Which Robert built a successful steamboat in 1807?|His boat, the Clermont, could travel against the current.
+FULTON|Which Robert built a successful steamboat in 1807?|His boat carried people up the Hudson from New York City to Albany.
 ALAMO|Which mission in San Antonio was the site of a famous 1836 battle?|"Remember the Alamo!" became the Texans' battle cry.
-TEXAS|Which state was once its own country, called the Lone Star Republic?|It was independent for nearly ten years before joining in 1845.
+TEXAS|Which state was once its own country, nicknamed the Lone Star Republic?|It was independent for nearly ten years before joining in 1845.
 JACKSON|Which president signed the Indian Removal Act in 1830?|It forced Native nations off their land in the Southeast.
-CHEROKEE|Which nation, home of Sequoyah, was forced west on the Trail of Tears?|About 4,000 of them died on the way.
+CHEROKEE|Which nation, home of Sequoyah, was forced west on the Trail of Tears?|About 4,000 of them died, by the most common estimate.
 OREGON|Which famous trail led settlers 2,000 miles to the Pacific Northwest?|The trip took about five months by wagon.
 WAGON|What covered vehicle did families ride west in?|White canvas tops kept out the rain and dust.
 GOLD|What was found at Sutter's Mill in 1848 that started a rush?|Hundreds of thousands of people hurried west to find it.
@@ -111,7 +111,7 @@ LINCOLN|Who was president during the Civil War?|He held the country together and
 UNION|What was the North called during the Civil War?|It fought to keep the country in one piece.
 CONFEDERACY|What did the Southern states that left the US call themselves?|Eleven states joined, and Jefferson Davis was their president.
 TUBMAN|Which Harriet led many enslaved people to freedom?|She made about 13 trips and was never caught.
-DOUGLASS|Which Frederick escaped slavery and became a famous speaker and writer?|He taught himself to read and became an adviser to Lincoln.
+DOUGLASS|Which Frederick escaped slavery and became a famous speaker and writer?|He taught himself to read and met with Lincoln three times.
 GETTYSBURG|Which Pennsylvania battle in 1863 was followed by a famous Lincoln speech?|Lincoln's speech lasted only about two minutes.
 GRANT|Which Union general later became the 18th president?|He accepted Lee's surrender in 1865.
 LEE|Which general led the Confederate Army of Northern Virginia?|He turned down an offer to lead the Union army.
@@ -193,7 +193,7 @@ GOMPERS|Who was the first president of the American Federation of Labor?|He focu
 GERONIMO|Which Apache leader surrendered to US forces in 1886?|He was held as a prisoner of war until he died in 1909.
 CUSTER|Who commanded the 7th Cavalry at the Little Bighorn?|Lakota and Cheyenne fighters won the battle in June 1876.
 DAWES|Which 1887 act split tribal land into individual allotments?|Native nations lost about 90 million acres as a result.
-SEWARD|Whose "Folly" was the purchase of Alaska?|Critics saw only ice, until gold was found nearby.
+SEWARD|Critics called the purchase of Alaska whose "Folly"?|In fact, most newspapers at the time supported the deal.
 GADSDEN|Which 1853 purchase added land to southern Arizona and New Mexico?|The US wanted the land for a southern railroad.
 POLK|Which president led the country through the Mexican-American War?|He served one term, as he had promised.
 TYLER|Who was the first vice president to take over after a president's death?|He replaced William Henry Harrison in 1841.
@@ -229,7 +229,7 @@ WHISKEY|A tax on what drink sparked a Pennsylvania rebellion in 1794?|Washington
 HESSIANS|Which German troops did Washington surprise at Trenton?|Britain hired about 30,000 German soldiers.
 CORNWALLIS|Which British general surrendered at Yorktown?|He claimed to be ill and sent his deputy to the ceremony.
 MERCANTILISM|Which economic theory held that colonies exist to enrich the mother country?|Colonies sent raw materials and bought finished goods.
-ZENGER|Whose 1735 trial was an early victory for press freedom?|The jury decided that printing the truth was not libel.
+ZENGER|Whose 1735 trial was an early victory for press freedom?|The jury ignored the judge and found him not guilty.
 BACON|Whose 1676 rebellion burned Jamestown?|Frontier settlers rose up against Governor Berkeley.
 WILLIAMS|Which Roger founded Rhode Island?|He had been banished for calling for religious freedom.
 HUTCHINSON|Which Anne was banished from Massachusetts Bay in the 1630s?|She had challenged the colony's ministers.
@@ -240,7 +240,7 @@ TECUMSEH|Which Shawnee leader built a confederacy against US expansion?|He died 
 CALHOUN|Which South Carolinian resigned as vice president in 1832?|He left to speak for his state in the Senate.
 CLAY|Which Henry was known as the "Great Compromiser"?|He helped craft the deals of 1820, 1833 and 1850.
 TAMMANY|Which Hall was the political machine of "Boss" Tweed?|It traded jobs and favors for immigrant votes.
-NAST|Which cartoonist helped bring down "Boss" Tweed?|He also made the elephant the Republican symbol.
+NAST|Which cartoonist helped bring down "Boss" Tweed?|He also made the elephant famous as the Republican symbol.
 `);
 
 if (typeof module !== 'undefined') module.exports = { KID, ADULT };
