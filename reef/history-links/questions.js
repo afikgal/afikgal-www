@@ -126,7 +126,7 @@ UNDERGROUND|Which "Railroad" was really a secret network of safe houses?|Its "co
 STOWE|Which Harriet wrote "Uncle Tom's Cabin"?|Her book turned many readers against slavery.
 EDISON|Who invented the phonograph and a practical light bulb?|He held more than 1,000 US patents.
 BELL|Which Alexander Graham is known for inventing the telephone?|His first call in 1876 was to his helper, Mr. Watson.
-WRIGHT|Which brothers flew the first successful airplane in 1903?|The first flight, at Kitty Hawk, lasted 12 seconds.
+WRIGHT|Which brothers flew the first successful airplane in 1903?|The first flight, near Kitty Hawk, lasted 12 seconds.
 FORD|Who built the Model T car on a moving assembly line?|The moving line made cars cheap enough for many families.
 LIBERTY|What does the giant statue in New York Harbor stand for?|The statue was a gift from France in 1886.
 ELLIS|Which island was the first stop for millions of newcomers to New York?|About 12 million people passed through it.
