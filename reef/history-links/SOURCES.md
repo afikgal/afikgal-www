@@ -157,4 +157,4 @@ Checked against OpenStax *US History* or, for some dates, a school timeline: htt
 
 The adult bank was replaced, so some adult answers in the tables above are no longer in the game. The new adult history questions cover widely taught facts. The geography questions (kid and adult) come from general reference knowledge.
 
-Spot-checked on the web: state populations (US Census Bureau, July 2025), top maple syrup, cheese and potato states (USDA NASS), longest river (USGS figures: Missouri). The rest were proofread, not checked one by one against a source.
+Spot-checked on the web: state populations (US Census Bureau, July 2025), top maple syrup, cheese and potato states (USDA NASS), longest river (USGS figures: Missouri). A second reviewer checked every line for errors and ambiguity; capitals, city nicknames, sports teams, many park facts and some history dates rest on general knowledge, not a looked-up source.

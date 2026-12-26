@@ -274,7 +274,7 @@ JAMESTOWN|What was the first permanent English settlement in America?|It was fou
 const KID_GEO = parseBank(`
 ALASKA|Which state is the largest?|It is more than twice the size of Texas.|It is very cold and has many bears.
 HAWAII|Which state is made of islands in the Pacific Ocean?|It was the last state to join, in 1959.|People there say aloha.
-TEXAS|Which big state has a single star on its flag and is next to Mexico?|It is the second largest state.|Cowboys and the Lone Star.
+TEXAS|Which state is the second largest and is next to Mexico?|Only Alaska is larger.|Cowboys and the Lone Star.
 FLORIDA|Which state is a long peninsula in the southeast?|Water is on three sides of it.|Disney World is there.
 CALIFORNIA|Which state has the most people?|About one in nine Americans lives there.|Hollywood is there.
 PACIFIC|Which ocean is on the west coast?|It is the largest ocean on Earth.|Its name means peaceful.
@@ -284,16 +284,16 @@ MEXICO|Which country is south of the United States?|The Rio Grande forms part of
 MISSISSIPPI|Which great river flows from Minnesota down to Louisiana?|It splits the country into east and west.|It has four letter S's.
 COLORADO|Which river carved the Grand Canyon?|The water wore down the rock over millions of years.|A state with mountains has this name.
 ARIZONA|In which state is the Grand Canyon?|The canyon is about a mile deep.|Its name ends in "zona".
-ROCKIES|Which tall mountains run through the West?|They reach from New Mexico into Canada.|Think of stones.
-SUPERIOR|Which is the biggest of the Great Lakes?|The other Great Lakes are all smaller.|It means the best.
+ROCKIES|Which tall mountains run from New Mexico up into Canada?|They pass through Colorado, Wyoming and Montana.|Think of stones.
+SUPERIOR|Which is the biggest of the Great Lakes?|The other Great Lakes are all smaller.|It means better than others.
 NIAGARA|Which famous falls are between New York and Canada?|Boats take visitors close to the spray.|It starts with "Ni".
 YELLOWSTONE|Which national park has a geyser called Old Faithful?|It was the first national park.|A color plus a rock.
-EVERGLADES|Which big swampy area in Florida has many alligators?|Much of it is a national park.|It starts with "Ever".
+EVERGLADES|Which big swampy area in Florida has many alligators?|Part of it is a national park.|It starts with "Ever".
 RUSHMORE|Which mountain has four presidents' faces carved on it?|It is in South Dakota.|It sounds like hurry plus extra.
 CHICAGO|Which big city in Illinois is called the Windy City?|It sits on Lake Michigan.|Its basketball team is the Bulls.
 BOSTON|What is the capital of Massachusetts?|It is one of the oldest cities in the country.|Its baseball team is the Red Sox.
 DENVER|Which Colorado city is a mile above sea level?|It is near the Rocky Mountains.|Its football team is the Broncos.
-AUSTIN|What is the capital of Texas?|It is near the middle of the state.|It rhymes with Boston.
+AUSTIN|What is the capital of Texas?|It is near the middle of the state.|It almost rhymes with Boston.
 ATLANTA|What is the capital of Georgia?|It hosted the 1996 Olympics.|It sounds a little like an ocean.
 PHOENIX|What is the capital of Arizona?|It is very hot in summer.|A magic bird.
 HONOLULU|What is the capital of Hawaii?|It is on the island of Oahu.|It starts with "Hono".
@@ -311,7 +311,7 @@ KENTUCKY|Which state holds a famous horse race called the Derby?|The race is run
 OREGON|Which state is between Washington and California?|Crater Lake is there.|A famous pioneer trail has this name.
 OHIO|Which state has a name with two letters O and four letters in all?|Its largest cities include Columbus and Cleveland.|It starts and ends with the same letter.
 LOUISIANA|In which state is New Orleans?|The Mississippi River reaches the sea there.|It is shaped a bit like a boot.
-MONTANA|Which state has Glacier National Park?|It borders Canada.|Its name means mountain in Spanish.
+MONTANA|Which state has Glacier National Park?|It borders Canada.|Its name comes from the Spanish word for mountain.
 TENNESSEE|In which state is Nashville?|It shares the Great Smoky Mountains with North Carolina.|It has two n's, two s's and four e's.
 MANHATTAN|Which New York City island has Central Park?|Many skyscrapers stand there.|It starts with "Man".
 `);
@@ -336,7 +336,7 @@ TEXAS|Which is the largest state in the lower 48?|Only Alaska is larger.|The Lon
 CALIFORNIA|Which state has the most people?|It has roughly 39 million residents.|The Golden State.
 SUPERIOR|Which is the largest of the Great Lakes?|It is also the deepest of the five.|It means better than others.
 MICHIGAN|Which Great Lake lies entirely inside the United States?|The other four are shared with Canada.|A state has the same name.
-ERIE|Which Great Lake is the shallowest?|Niagara River water flows out of it.|It sounds like "eerie".
+ERIE|Which Great Lake is the shallowest?|Its water flows out through the Niagara River.|It sounds like a word for spooky.
 NIAGARA|Which falls lie on the border of New York and Ontario?|The river flows from Lake Erie to Lake Ontario.|It starts with "Ni".
 COLORADO|Which river carved the Grand Canyon?|It flows toward the Gulf of California.|A state has the same name.
 HOOVER|Which famous dam on the Colorado River created Lake Mead?|It was finished in the 1930s.|A president's name.
@@ -345,7 +345,7 @@ POTOMAC|Which river flows past Washington, DC?|It separates the city from Virgin
 HUDSON|Which river runs along the west side of Manhattan?|It is named for an English explorer.|His first name was Henry.
 CHESAPEAKE|Which large bay is bordered by Maryland and Virginia?|It is the largest estuary in the United States.|It starts with "Chesa".
 ROCKIES|Which mountain range runs from New Mexico up into Canada?|The Continental Divide follows much of it.|Colorado's baseball team.
-APPALACHIANS|Which old mountain range runs through much of the eastern states?|A long hiking trail follows it.|Its long trail runs from Georgia to Maine.
+APPALACHIANS|Which old mountain range runs through much of the eastern states?|They are much older than the Rockies.|Its long trail runs from Georgia to Maine.
 CASCADES|Which western range includes Mount Rainier and Mount St. Helens?|Many of its peaks are volcanoes.|A word for small waterfalls.
 WHITNEY|What is the highest mountain in the lower 48 states?|It is in California's Sierra Nevada.|A famous singer's last name was Houston, and this was her first.
 RAINIER|Which snowy volcano towers near Seattle and Tacoma?|It is the highest peak in Washington.|It sounds like "more rainy".
@@ -356,7 +356,7 @@ ACADIA|Which national park is on the coast of Maine?|Much of it is on Mount Dese
 EVERGLADES|Which vast wetland in southern Florida is home to alligators?|It is often called a river of grass.|It starts with "Ever".
 BADLANDS|Which South Dakota park is known for sharp, striped rock formations?|Many fossils have been found there.|The opposite of good, plus territory.
 RUSHMORE|On which South Dakota mountain are four presidents carved?|The faces were carved from 1927 to 1941.|It sounds like hurry plus extra.
-MOJAVE|Which desert covers much of southeastern California?|Death Valley lies at its northern side.|Joshua trees grow there.
+MOJAVE|Which desert covers parts of southeastern California and southern Nevada?|Death Valley lies at its northern side.|Joshua trees grow there.
 OZARKS|What are the highlands of Missouri and Arkansas called?|They are popular for lakes and caves.|A TV crime drama used a shorter form of this name.
 BERING|Which strait separates Alaska from Russia?|It is only about 55 miles wide at its narrowest.|It sounds like "bearing".
 MANHATTAN|Which island is the heart of New York City?|Central Park is on it.|A cocktail has this name.
