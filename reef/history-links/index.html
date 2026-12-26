@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>History links</title>
-<meta name="claude:search" content="A two-player 3D golf game with US history and geography questions, played on two computers by sending a link. Both play at once, with a small live view of the other player: solve a hangman-style word by typing letters, then aim with the arrow keys and hold Space to hit, or drag with the mouse or a finger. Ball designs include stripes, gradients, halves, dots and swirls. Three random holes, clues and letter hints, golf scoring that pays gold, and a shop with better balls and a cheat. Also: golf trivia, history hangman, educational mini golf for grade 5.">
+<meta name="claude:search" content="A 3D golf game with US history and geography questions for one player, two players taking turns on one computer, or two computers by sending a link. On two computers both play at once, with a small live view of the other player. Solve a hangman-style word by typing letters, then aim with the arrow keys and hold Space to hit, or drag with the mouse or a finger. Ball designs include stripes, gradients, halves, dots and swirls. Three random holes, clues and letter hints, golf scoring that pays gold, and a shop with better balls and a cheat. Also: golf trivia, history hangman, educational mini golf for grade 5.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
 <style>
@@ -29,7 +29,7 @@ button:disabled{opacity:.45;cursor:default}
 .peek .frame{aspect-ratio:16/10}.peek p{margin:0;padding:2px 7px;background:#10301fe6;font-size:12px;line-height:1.35}.peek .pname{font-weight:700}
 .pblanks{display:flex;gap:2px;padding:3px 7px 5px;background:#10301fe6}.pblanks:empty{display:none}.pblanks i{flex:1 1 0;max-width:14px;height:10px;border-bottom:2px solid #fff}.pblanks i.got{background:#e8a200;border-color:#e8a200}
 </style></head><body>
-<div id="bar"><h2>History links</h2><span id="where">Two players, two computers, three holes</span><button id="leave" hidden>Leave game</button><button id="mute" aria-pressed="false">Sound on</button></div>
+<div id="bar"><h2>History links</h2><span id="where">Golf with history questions</span><button id="leave" hidden>Leave game</button><button id="mute" aria-pressed="false">Sound on</button></div>
 <main id="stage">
 <canvas id="gl" aria-label="3D golf course"></canvas>
 <div id="halves" hidden></div>
@@ -48,6 +48,7 @@ input[type=text]{font-size:18px;min-height:44px;padding:6px 10px;border:1px soli
 .seg span{display:grid;place-items:center;min-height:44px;border:1px solid #7d9180;border-radius:6px;background:#fff;text-align:center;font-size:14px}
 .seg input:checked+span{background:var(--p);border-color:var(--p);color:#fff}.seg input:focus-visible+span{outline:3px solid #e8a200;outline-offset:2px}
 .keys{font-size:14px;margin:0}
+.modes{grid-template-columns:repeat(3,1fr)}.modes span{padding:6px 4px;font-weight:700}.modes small{display:block;font-weight:400;font-size:12px;line-height:1.25}
 fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;gap:8px}.ball canvas{position:absolute;right:12px;top:10px;width:68px;height:68px}
 .sw{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.sw>b{flex:0 0 100%;font-size:14px;font-weight:600}
 .sw button,.sw label{display:block;position:relative;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid #7d9180;background:var(--c);cursor:pointer}
@@ -61,9 +62,11 @@ fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;g
 #msg{font-weight:700;color:var(--red)}
 </style>
 <section id="start"><form id="setup" autocomplete="off">
-<div><h1>History links</h1><p>Two players, each on their own computer, play at the same time. Solve a history or US geography word with no hints and you get two hits. Use a clue or a letter hint and you get one. Miss it and you wait 10 seconds for a new word. The most gold after three holes wins.</p></div>
+<div><h1>History links</h1><p>Solve a history or US geography word with no hints and you get two hits. Use a clue or a letter hint and you get one. Three holes, and gold for good golf.</p></div>
+<div class="seg modes" id="modes" role="radiogroup" aria-label="How to play"><label><input type="radio" name="mode" value="solo"><span>One player<small>Beat par and your best</small></span></label><label><input type="radio" name="mode" value="duo"><span>Two here<small>Same computer, a hole each in turn</small></span></label><label><input type="radio" name="mode" value="online" checked><span>Two computers<small>Both play at once</small></span></label></div>
 <div class="two" id="you">
 <fieldset><label>Your name<input type="text" id="name" maxlength="12"></label><div class="seg"><label><input type="radio" name="lv" id="kid" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv" id="adult" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball0"></div><p class="note" id="note" role="status"></p></fieldset>
+<fieldset class="b" id="p2" hidden><label>Second player<input type="text" id="name2" maxlength="12"></label><div class="seg"><label><input type="radio" name="lv2" id="kid2" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv2" id="adult2" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball1"></div></fieldset>
 <fieldset class="b"><p class="keys"><b>Controls.</b> Type letters to answer. 1 is a hint, 2 is a cheat. Left and right arrows aim. Hold Space for power and let go to hit. Mouse and touch work too.</p><label id="codebox">Game code from your friend<input type="text" id="code" maxlength="5" autocapitalize="characters" spellcheck="false" placeholder="Leave empty to start a game"></label></fieldset>
 </div>
 <div id="invite" hidden><h2>Send this to the other player</h2><p><input type="text" id="link" readonly aria-label="Invite link"></p><p>Or tell them the code <b class="num" id="codeshow"></b></p><p><button type="button" id="copy">Copy link</button></p></div>

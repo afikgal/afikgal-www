@@ -28,3 +28,16 @@ test('history and geography words take turns and do not repeat until a pile is u
 });
 test('a ball without a second color is solid', () => { assert.equal(M.profile({ look: { main: '#ffffff', style: 'dots' } }).look.style, 'solid'); assert.equal(M.profile({ look: { main: '#ffffff', stripe: '#000000', style: 'swirl' } }).look.style, 'swirl'); });
 test('outside values are cleaned', () => { const p = M.profile({ name: 'x'.repeat(40), level: 'boss', look: { main: 'red"><img>', stripe: '#123456' } }); assert.equal(p.name.length, 12); assert.equal(p.level, 'kid'); assert.equal(p.look.main, '#ffffff'); assert.equal(p.look.stripe, '#123456'); });
+
+const local = mode => { const s = M.newLocal(mode, mode === 'duo' ? [{ name: 'Ann' }, { name: 'Bo' }] : [{ name: 'Ann' }]); M.openShop(s); return s; };
+test('on one computer players take a whole hole each and the first swaps', () => {
+  const s = local('duo'); M.startHole(s, hole); assert.deepEqual([s.turn, ...s.players.map(q => q.phase)], [0, 'pass', 'wait']);
+  M.finish(s, 0, true, 3); assert.equal(M.nextUp(s), true); assert.deepEqual([s.turn, s.players[1].phase], [1, 'pass']);
+  M.finish(s, 1, true, 3); assert.equal(M.nextUp(s), false); M.endHole(s); assert.equal(s.turn, 1); M.startHole(s, hole); assert.deepEqual([s.turn, ...s.players.map(q => q.phase)], [1, 'wait', 'pass']);
+});
+test('the shop takes one player at a time', () => { const s = local('duo'); assert.equal(M.ready(s, 0), false); assert.equal(s.turn, 1); assert.equal(M.ready(s, 1), true); });
+test('one player: no pass screen, no bonus, no discount, score against par', () => {
+  const s = local('solo'); assert.equal(M.ready(s, 0), true); M.startHole(s, hole); assert.equal(s.players[0].phase, 'start');
+  s.players[0].strokes = 4; M.finish(s, 0, true, 3); const g = s.players[0].gold; M.endHole(s); assert.equal(s.players[0].gold, g); assert.equal(M.trailing(s, 0), false);
+  assert.equal(M.toPar(s, 0), 4 - s.course.reduce((n, i) => n + G.HOLES[i].par, 0));
+});
