@@ -89,12 +89,12 @@ function makeScene(canvas) {
 
   // Per player things: ball, shadow, trail, aim marks, grass patch, camera.
   const players = [0, 1].map(p => {
-    const paintBall = d => paint(256, 128, (g, w, h) => { g.fillStyle = d.main; g.fillRect(0, 0, w, h); if (d.stripe) { g.fillStyle = d.stripe; g.fillRect(0, h * .37, w, h * .26); } g.fillStyle = 'rgba(90,100,95,.28)'; for (let j = 0; j < 12; j++) for (let i = 0; i < 24; i++) { g.beginPath(); g.arc((i + (j % 2) / 2 + .25) * w / 24, (j + .5) * h / 12, 2.7, 0, 7); g.fill(); } });
+    const paintBall = d => paint(256, 128, (g, w, h) => Balls.paint(g, w, h, d));
     const ball = new T.Mesh(new T.SphereGeometry(1, 28, 18), new T.MeshStandardMaterial({ map: paintBall(Balls.DEFAULT[p]), roughness: .32, envMap: cube.texture, envMapIntensity: .35 }));
     const blob = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: softTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }));
     const strip = (n, op) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 6), 3)); const ix = []; for (let i = 0; i < n - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(ix); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: p ? 0x9cc4ff : 0xffb3a6, transparent: true, opacity: op, depthTest: false, side: T.DoubleSide, fog: false, toneMapped: false })); m.frustumCulled = false; m.renderOrder = 5; m.layers.set(p + 1); m.visible = false; scene.add(m); return m; };
     const line = strip(40, .85), ring = strip(65, .95), mid = strip(33, .95);
-    const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.BufferAttribute(new Float32Array(300 * 3), 3)); const trail = new T.Line(tg, new T.LineBasicMaterial({ color: Balls.DEFAULT[p].main, transparent: true, opacity: .8, fog: false })); trail.frustumCulled = false; trail.visible = false;
+    const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.BufferAttribute(new Float32Array(300 * 3), 3)); const trail = new T.Line(tg, new T.LineBasicMaterial({ color: Balls.DEFAULT[p].main, transparent: true, opacity: .8, fog: false })); trail.frustumCulled = false; trail.visible = false; trail.layers.set(p + 1); // only in its own player's view
     const grass = new T.InstancedMesh(tuftGeo, tuftMat, TUFTS); grass.count = 0; grass.frustumCulled = false; grass.receiveShadow = true;
     scene.add(ball, blob, trail, grass);
     const cam = new T.PerspectiveCamera(55, 1, .15, 2600); cam.layers.enable(p + 1);

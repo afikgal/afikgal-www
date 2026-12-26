@@ -1,5 +1,5 @@
 // Question banks. Each line is ANSWER|question|short explanation|written clue. Answers are one word, letters only.
-// KID is about grade 5. ADULT is harder. Edit freely: the game reads whatever is here. See SOURCES.md for where facts come from.
+// KID is about grade 5. ADULT sticks to what most adults know. Edit freely: the game reads whatever is here. See SOURCES.md for where facts come from.
 const parseBank = t => t.trim().split('\n').map(l => { const [a, q, why, clue] = l.split('|'); return { a, q, why, clue }; });
 
 const KID = parseBank(`
@@ -209,121 +209,160 @@ VETERANS|What do we call people who used to be soldiers, like the 1932 Bonus Arm
 `);
 
 const ADULT = parseBank(`
-FEDERALIST|Hamilton, Madison and Jay wrote which "Papers" to argue for ratification?|In the tenth essay, Madison warned that democracies tend to be turbulent.|The word shares a root with "federal".
-MARBURY|Whose 1803 case against Madison established judicial review?|It let courts strike down laws that break the Constitution.|It starts like "marble" and ends with "bury".
-PLESSY|Whose 1896 case against Ferguson upheld "separate but equal"?|Brown v. Board of Education rejected it for schools in 1954.|It starts with "ple" and rhymes with "messy".
-SCOTT|Which Dred was denied citizenship by the Supreme Court in 1857?|The ruling also said Congress could not ban slavery in the territories.|A brand of paper towels has this name.
-NULLIFICATION|What was South Carolina's claimed power to void a federal tariff in 1832?|Jackson threatened force, and a compromise tariff ended the crisis.|It comes from "null", as in "null and void".
-ANTIETAM|Which 1862 battle was the bloodiest single day in American history?|About 23,000 were killed, wounded or missing in one day.|A creek near Sharpsburg, Maryland, has this name.
-VICKSBURG|Which river city fell to Grant on July 4, 1863?|It gave the Union control of the Mississippi.|It starts with a brand of cough drops and chest rub.
-SHILOH|Which April 1862 battle was fought near Pittsburg Landing, Tennessee?|A small log church gave the battle its name.|Say it like "SHY-low".
-CARPETBAGGER|What did Southerners call a Northerner who moved south after the Civil War?|The insult came from cheap luggage made of carpet.|The first part covers a floor.
-HAYES|Who became president through the Compromise of 1877?|In return, federal troops left the South and Reconstruction ended.|It sounds like "haze".
-GARFIELD|Which president was shot in 1881 by Charles Guiteau?|His death led to civil service reform.|A lazy orange cartoon cat has this name.
-MCKINLEY|Which president was assassinated in Buffalo in 1901?|Theodore Roosevelt, his vice president, took over.|Alaska's tallest mountain has carried this name.
-COOLIDGE|Which president was sworn in by his father in Vermont in 1923?|His father, a notary, swore him in by lamplight.|His last name starts with "cool".
-HARDING|Which president promised a "return to normalcy"?|Voters were tired after World War I.|His last name starts with the opposite of "soft".
-TEAPOT|Which Dome gave its name to a 1920s oil lease scandal?|Interior Secretary Albert Fall went to prison for taking bribes.|It is short and stout, with a handle and a spout.
-HOOVER|Who was president when the stock market crashed in 1929?|He had been in office less than eight months.|A dam near Las Vegas has this name.
-WILSON|Which president issued the Fourteen Points?|The last point called for a League of Nations.|A volleyball in the film "Cast Away" had this name.
-LUSITANIA|Which British liner did a German U-boat sink in May 1915?|Nearly 1,200 people died, including 128 Americans.|It ends like "Titania" and starts with "Lusi".
-ZIMMERMANN|Whose 1917 telegram proposed a German alliance with Mexico?|It offered Mexico help to regain Texas, New Mexico and Arizona.|It starts with Z and ends with a double N.
-VERSAILLES|Which 1919 treaty did the US Senate refuse to ratify?|Many senators opposed joining the League of Nations.|It is also a huge palace outside Paris.
-PROHIBITION|What did the 18th Amendment begin and the 21st end?|The ban on alcohol lasted from 1920 to 1933.|It comes from a word that means "to forbid".
-SINCLAIR|Which Upton exposed the meatpacking industry in "The Jungle"?|It helped pass the Pure Food and Drug Act of 1906.|A gas station brand with a green dinosaur has this name.
-TARBELL|Which muckraker named Ida investigated Standard Oil?|Her subject was John D. Rockefeller's giant oil company.|Black road goo plus something that rings.
-RIIS|Who photographed New York tenements for "How the Other Half Lives"?|His work led to new state laws on tenements.|Four letters, with a double I.
-ADDAMS|Who co-founded Hull House in Chicago in 1889?|She won the Nobel Peace Prize in 1931.|A spooky TV family has this name.
-CARNEGIE|Which steel magnate wrote "The Gospel of Wealth"?|He said the rich should pay for libraries, hospitals and colleges.|A famous concert hall in New York has this name.
-ROCKEFELLER|Who founded Standard Oil?|It once controlled about 90 percent of US oil refining.|New York's giant Christmas tree stands at a center with this name.
-PULLMAN|Which railcar maker's workers set off a national strike in 1894?|President Cleveland sent federal troops to break it.|The opposite of "push", plus "man".
-HAYMARKET|In which Chicago square did a bomb explode at an 1886 labor rally?|Workers were rallying for an eight-hour day.|What horses eat, plus a place to shop.
-GOMPERS|Who was the first president of the American Federation of Labor?|He focused on wages, hours and working conditions.|It rhymes with "stompers".
-GERONIMO|Which Apache leader surrendered to US forces in 1886?|He was held as a prisoner of war until he died in 1909.|People shout this name when they jump from high places.
-CUSTER|Who commanded the 7th Cavalry at the Little Bighorn?|Lakota chief Sitting Bull had called Native fighters together there.|It is one letter away from "cluster".
-DAWES|Which 1887 act split tribal land into individual allotments?|Native nations lost about 90 million acres as a result.|It sounds like "daws" and rhymes with "laws".
-SEWARD|Critics called the purchase of Alaska whose "Folly"?|In fact, most newspapers at the time supported the deal.|It is one letter short of "steward".
-POLK|Which president led the country through the Mexican-American War?|Voters chose him in 1844 because he promised more land.|It is almost "polka".
-TYLER|Who became president after William Henry Harrison died in 1841?|His slogan had been "Tippecanoe and Tyler too!"|It is one letter away from "Taylor", said fast.
-HARRISON|Which president died after about a month in office in 1841?|His was the shortest presidency in US history.|The actor Ford has this first name.
-BUCHANAN|Who was president just before Abraham Lincoln?|Seven states had seceded by the time he left office.|It starts with a slang word for a dollar.
-WILMOT|Whose Proviso sought to ban slavery in land won from Mexico?|It passed the House but never the Senate.|It starts with "Wil" and rhymes with "still not".
-KANSAS|Which territory was called "Bleeding" in the 1850s?|Settlers fought over whether it would allow slavery.|Dorothy and Toto came from here.
-SUMNER|Which senator was beaten with a cane on the Senate floor in 1856?|Preston Brooks attacked him over an antislavery speech.|It is almost "summer".
-TURNER|Which Nat led an 1831 slave rebellion in Virginia?|His was one of the largest slave uprisings in US history.|The singer Tina had this last name.
-GARRISON|Who published the abolitionist paper "The Liberator"?|He was a leader of the abolitionist movement.|It is also a word for troops stationed at a fort.
-TRUTH|Which Sojourner spoke at the 1851 Women's Convention in Akron?|She was born Isabella Baumfree and gained her freedom in 1826.|It is the opposite of a lie.
-STANTON|Which Elizabeth Cady helped write the Declaration of Sentiments?|It was modeled on the Declaration of Independence.|It starts with the short form of Stanley.
-SENECA|Which Falls hosted the 1848 women's rights convention?|About three hundred people took part.|It is also the name of an ancient Roman philosopher.
-MIDWAY|Which June 1942 naval battle turned the tide in the Pacific?|Together with the Battle of the Coral Sea, it helped the Allies.|It means "halfway".
-NORMANDY|On which region's beaches did the Allies land on D-Day?|About 156,000 troops landed on June 6, 1944.|It starts with a man's name, "Norman".
-TRUMAN|Who ordered the atomic bombs dropped on Japan?|He had been president for less than four months.|It sounds like "true man".
-MARSHALL|Which Secretary of State gave his name to the plan to rebuild Europe?|It sent about 13 billion dollars to Western Europe.|It sounds like a lawman in an old Western.
-MACARTHUR|Which general did Truman relieve of command in Korea in 1951?|He had publicly criticized the president's war policy.|His last name ends with a legendary king's first name.
-MCCARTHY|Which Wisconsin senator led the hunt for communists in the early 1950s?|The Senate censured him in 1954.|His last name is now an "-ism" for reckless accusations.
-EISENHOWER|Which president warned of the "military-industrial complex"?|He said it in his 1961 farewell address.|His nickname was "Ike".
-SPUTNIK|Which Soviet satellite started the space race in 1957?|It was the first man-made satellite.|It starts like "sputter" and ends in "nik".
-SELMA|From which Alabama city did marchers set out for Montgomery in 1965?|The marches helped pass the Voting Rights Act.|One of Marge Simpson's sisters has this name.
-TONKIN|Which Gulf gave its name to the 1964 resolution on Vietnam?|It let President Johnson widen the war without declaring it.|It starts with "ton" and ends with "kin".
-WATERGATE|Which Washington complex was burgled in June 1972?|The cover-up forced Nixon to resign in 1974.|H2O plus something in a fence.
-AGNEW|Which vice president resigned in 1973?|He was charged with not reporting income that came from bribes.|It ends with the opposite of "old".
-CARTER|Which president hosted the Camp David Accords in 1978?|They led to peace between Egypt and Israel.|He grew peanuts before he was president.
-SHAYS|Whose 1786 rebellion exposed the weakness of the Articles of Confederation?|It helped persuade leaders to write the Constitution.|New York's old baseball stadium was named almost the same.
-WHISKEY|A tax on what drink sparked a Pennsylvania rebellion in 1794?|Farmers there made it from their own grain.|Bourbon and rye are types of this.
-HESSIANS|Which German troops did Washington surprise at Trenton?|Britain hired about 30,000 German soldiers.|It starts with "Hess", like the toy trucks.
-CORNWALLIS|Which British general surrendered at Yorktown?|He sent General Charles O'Hara to hand over his sword.|It starts with a yellow vegetable.
-MERCANTILISM|Which economic theory held that colonies exist to enrich the mother country?|Colonies sent raw materials and bought finished goods.|It starts like "merchant".
-ZENGER|Whose 1735 trial was an early victory for press freedom?|The jury ignored the judge and found him not guilty.|It starts with Z and rhymes with "ginger", almost.
-BACON|Whose 1676 rebellion burned Jamestown?|Frontier settlers rose up against Governor Berkeley.|It goes well with eggs.
-WILLIAMS|Which Roger founded Rhode Island?|He also questioned the taking of Native land.|The actor Robin had this last name.
-HUTCHINSON|Which Anne was banished from Massachusetts Bay in the 1630s?|She had criticized religious practices in the colony.|It starts with a place where rabbits live.
-OGLETHORPE|Which James founded the colony of Georgia?|At first he banned slavery there.|It starts with "ogle", which means to stare.
-BURR|Who killed Alexander Hamilton in a duel?|He was the sitting vice president in 1804.|It is something you might say when you feel cold.
-GHENT|Which treaty ended the War of 1812?|It was signed before the Battle of New Orleans was fought.|It is also a city in Belgium.
-TECUMSEH|Which Shawnee leader built a confederacy against US expansion?|He died in battle in 1813, fighting beside the British.|Union General Sherman had this middle name.
-CLAY|Which Henry was known as the "Great Compromiser"?|He helped craft the deals of 1820, 1833 and 1850.|Potters shape it on a wheel.
-TAMMANY|Which Hall was the political machine of "Boss" Tweed?|It traded jobs and favors for immigrant votes.|It starts with "Tamm" and ends with "any".
-NAST|Which cartoonist helped bring down "Boss" Tweed?|He also made the elephant famous as the Republican symbol.|Add a Y and it means "gross".
-ANTEBELLUM|Which word, meaning "before the war", describes the decades before 1861?|It is mostly used for the American South before the Civil War.|It starts like "ante up".
-SCALAWAGS|What insult was used for White Southerners who supported Reconstruction?|"Carpetbagger" was the matching insult for Northerners.|It rhymes with "rally flags" and sounds like pirate talk.
-COPPERHEADS|What were Democrats who opposed Lincoln in 1864 called?|They were a group within the Democratic Party.|It is also a venomous snake.
-GREENBACKS|What was the paper money first issued during the Civil War called?|The government began to print it during the war.|A color plus the part of you behind your chest.
-NATIVISM|What is the rejection of outside influences in favor of local customs called?|It put local people and local ways first.|It starts with "native", minus the E.
-DETENTE|What was the easing of US and Soviet tensions called?|The word names a relaxing of tensions, not an end to them.|A French word, usually written with an accent.
-STAGFLATION|What is high inflation combined with high unemployment called?|Slow economic growth is part of it as well.|A male deer, plus most of "inflation".
-INTERREGNUM|What is the period between a president's election and inauguration called?|In 1932 and 1933 it lasted four months while the economy got worse.|It starts with "inter", meaning "between".
-MUGWUMPS|Which reform-minded Republicans broke away in disgust at their candidate?|They objected to his corruption.|It starts with something you drink coffee from.
-STALWARTS|Which Republicans, led by Roscoe Conkling, backed the patronage system?|President Garfield's killer said he was one of them.|The word also means "loyal and dependable".
-DIXIECRATS|What were Southern Democrats who opposed integration called?|They also opposed the wider goals of the civil rights movement.|It starts with a brand of paper cups.
-QUIPU|What was the Incan device that recorded information with knots called?|The threads came in different colors.|Five letters. It starts like "quip".
-ENCOMIENDA|What was the Spanish crown's grant of rights to Native labor called?|It gave colonists power over Native workers.|Ten letters. It starts with "en" and ends with "enda".
-CHINAMPAS|What were the floating gardens of the Aztecs called?|They were woven from reeds and filled with dirt.|It starts with the name of a large Asian country.
-MATRIARCHY|What is a society in which women hold political power called?|It is the opposite of a patriarchy.|It starts like "maternal".
-BERINGIA|What was the ancient land bridge between Asia and North America called?|It linked what are now Russia and Alaska.|The strait there today has almost the same name.
-HISPANIOLA|On which island did Columbus land and start a Spanish colony on his first voyage?|Today it holds Haiti and the Dominican Republic.|It starts like "Hispanic".
-RECONQUISTA|What was Spain's long holy war against Islam called?|It lasted nearly eight hundred years and ended in 1492.|It is Spanish for "reconquest".
-JESUITS|Which Catholic order was founded in the 1540s to spread the faith?|Its full name is the Society of Jesus.|It ends with what businesspeople wear.
-TIMUCUA|Which native people of Florida did the Spanish displace at St. Augustine?|St. Augustine was Spain's first settlement in North America.|It starts with "Tim".
-DEISM|Which belief holds that a creator exists but does not intervene?|It grew out of the Enlightenment.|Five letters. It starts like "deity".
-FREEMASONS|Which fraternal society promoted Enlightenment ideas of inquiry and tolerance?|It was founded in the early eighteenth century.|The second half names people who build with stone.
-PHRENOLOGY|What was the false science of mapping the mind to human traits called?|It was later recognized as pseudoscience.|It starts with "ph" and ends with "ology".
-TEMPERANCE|What was the movement to limit drinking alcohol called?|Some members went further and gave up alcohol completely.|It starts with a word for getting angry.
-INDENTURE|What was a contract to work for years in return for land or money called?|Many who signed worked in the tobacco fields.|It contains the word "dent".
-HEADRIGHT|Which system gave land to settlers who paid their own way to Virginia?|It was meant to draw more people to the colony.|A body part plus the opposite of "left".
-REDEEMERS|What did White Southerners who fought to undo Reconstruction call themselves?|They wanted to roll back its gains.|You do this with a coupon, plus "ers".
-SHARECROPPING|What was the system of paying farm rent with part of the harvest called?|The farmers did not own the land they worked.|It starts with what you do with toys.
-BICAMERAL|What is a legislature with two houses called?|Roger Sherman proposed one for the new Congress.|It starts like "bicycle".
-INTERNMENT|What was the forced imprisonment of Japanese Americans in WWII called?|About ten camps held them for most of the war.|It starts with "intern".
-MUCKRAKERS|What were journalists who exposed social ills called?|They covered child labor and corrupt business practices.|Dirt plus a tool for leaves.
-GRAFT|What were kickbacks to city bosses for political favors called?|Party machines in big cities ran on it.|Doctors do a skin one after a burn.
-SPOILS|Which "system" rewarded political friends with government jobs?|Loyal supporters were paid back with appointments.|It is what milk does when left out.
-SCOPES|Which teacher was tried in 1925 for teaching evolution?|His case is known as the "Monkey Trial".|Micro___ and tele___ end this way.
-COXEY|Whose "Army" of jobless workers marched on Washington in 1894?|He was a businessman who wanted public works jobs.|Five letters with an X in the middle.
-STONO|Which 1739 uprising of enslaved people took place in South Carolina?|The colony passed a harsh new slave code a year later.|Five letters. Drop the last O and add "e" for a rock.
-DEWEY|Which George commanded US ships in the Spanish-American War?|He held the rank of commodore.|A library number system has the same name.
-LOWELL|Whose visit to English mills led to new mill towns in New England?|He talked other wealthy families into investing.|It starts with the opposite of "high".
-SPECULATION|What is risky investing in hope of a fast payout called?|It depends on prices in the market moving the right way.|It also means "guessing".
-WADE|Whose bill, with Davis, made most voters in a rebel state swear an oath?|It was known as the Ironclad Oath.|It means to walk in shallow water.
+WASHINGTON|Who led the Continental Army and then became the first US president?|He took office in 1789.|His face is on the one dollar bill.
+JEFFERSON|Who was the main author of the Declaration of Independence?|He later became the third president.|His home was called Monticello.
+FRANKLIN|Which printer and inventor is famous for flying a kite in a storm?|He also helped win French support for the Revolution.|His face is on the hundred dollar bill.
+ADAMS|Who was the second president of the United States?|His son John Quincy also became president.|The name starts like the first man in Genesis.
+MADISON|Which president is often called the Father of the Constitution?|He also led the country during the War of 1812.|The capital of Wisconsin shares his name.
+MONROE|Which president's doctrine warned Europe to stay out of the Americas?|He announced it in 1823.|A famous actress named Marilyn shared this name.
+JACKSON|Which general won the Battle of New Orleans and later became president?|His supporters called him Old Hickory.|His face is on the twenty dollar bill.
+HAMILTON|Who was the first Secretary of the Treasury?|He died after a duel with Aaron Burr.|A hit Broadway musical has his name.
+REVERE|Which silversmith rode at night in 1775 to warn that British troops were coming?|Other riders carried the warning too.|It sounds like a word for deep respect.
+BOSTON|In which city did colonists dump tea into the harbor in 1773?|They were protesting British tax policy.|Its baseball team is the Red Sox.
+INDEPENDENCE|What did the colonies declare in July 1776?|The Declaration explained why they were leaving British rule.|The Fourth of July is also called this Day.
+CONSTITUTION|Which document, written in 1787, sets up the US government?|Its first ten amendments are the Bill of Rights.|It opens with the words "We the People".
+LOUISIANA|Which huge land purchase from France in 1803 doubled the size of the country?|It cost about 15 million dollars.|Its name is also the state where New Orleans is.
+ALAMO|Which San Antonio mission fell to Mexican forces in 1836?|Texans used its name as a rallying cry.|A car rental company has this name.
+GOLD|What discovery in California drew a rush of people in 1849?|The newcomers were called forty-niners.|Olympic winners get a medal named for it.
+SLAVERY|What did the Thirteenth Amendment abolish?|It was ratified in 1865.|It means owning people as property.
+LINCOLN|Which president issued the Emancipation Proclamation?|It declared enslaved people in rebel states free.|His face is on the penny.
+GETTYSBURG|Where did Lincoln give a short, famous speech in 1863?|A huge battle had been fought there that July.|It is a town in Pennsylvania ending in "burg".
+GRANT|Which Union general accepted the South's main surrender and later became president?|Lee surrendered to him in April 1865.|It also means money given for a project.
+BOOTH|Which actor shot Abraham Lincoln?|The shooting was at Ford's Theatre in Washington.|A small enclosed stall at a fair.
+TUBMAN|Who led many people to freedom on the Underground Railroad?|She also served the Union during the Civil War.|The name starts like a bathing container.
+DOUGLASS|Which man escaped slavery and became a great speaker and writer against it?|His first autobiography came out in 1845.|His first name was Frederick.
+EDISON|Which inventor made a practical electric light bulb?|He also invented the phonograph.|His lab was in Menlo Park, New Jersey.
+BELL|Who received the patent for the telephone in 1876?|His first name was Alexander Graham.|It rings.
+WRIGHT|Which brothers made the first powered airplane flight in 1903?|They flew near Kitty Hawk, North Carolina.|It sounds like the opposite of wrong.
+FORD|Whose company built the Model T?|The moving assembly line made cars much cheaper.|A shallow place to cross a river.
+ELLIS|Which island in New York Harbor processed millions of immigrants?|It opened as an immigration station in 1892.|The island's name is five letters and starts with E.
+FRANCE|Which country gave the United States the Statue of Liberty?|The statue was dedicated in 1886.|Its capital is Paris.
+ROOSEVELT|Which president launched the New Deal?|He was elected four times.|His initials were FDR.
+PROHIBITION|What do we call the years when selling alcohol was banned nationwide?|It lasted from 1920 to 1933.|It means forbidding something.
+DEPRESSION|What name is given to the severe economic slump of the 1930s?|Many banks failed and millions lost jobs.|It is called the Great one.
+LINDBERGH|Who made the first solo nonstop flight across the Atlantic in 1927?|He flew from New York to Paris.|His plane was the Spirit of St. Louis.
+EARHART|Which woman pilot disappeared over the Pacific in 1937?|She was trying to fly around the world.|Her first name was Amelia.
+PEARL|Japan attacked which Hawaiian harbor in 1941?|The United States entered World War II the next day.|A gem that grows in an oyster.
+NORMANDY|On which French coast did Allied troops land on D-Day?|The landings began on June 6, 1944.|A region of France named for the Norsemen.
+TRUMAN|Which president decided to use atomic bombs against Japan?|He took office when Roosevelt died in 1945.|His first name was Harry.
+HIROSHIMA|On which Japanese city was the first atomic bomb used in war?|It was dropped on August 6, 1945.|Nagasaki was bombed three days after this city.
+EISENHOWER|Which D-Day commander later became president?|He also backed the interstate highway system.|His nickname was Ike.
+KOREA|In which country did a war begin in 1950, ending in a 1953 armistice?|The line between North and South is still guarded.|Its two capitals include Seoul.
+PARKS|Who refused to give up her bus seat in Montgomery in 1955?|A year-long bus boycott followed.|Her first name was Rosa.
+KING|Who gave the "I Have a Dream" speech in 1963?|He spoke at the March on Washington.|A monarch.
+KENNEDY|Which president was shot in Dallas in 1963?|He had set the goal of reaching the Moon.|His initials were JFK.
+SPUTNIK|What was the first satellite, launched by the Soviet Union in 1957?|It set off the space race.|It starts with "Sput".
+ARMSTRONG|Who was the first person to walk on the Moon?|He stepped onto it in July 1969.|His first name was Neil.
+APOLLO|What was the name of the NASA program that landed people on the Moon?|Six of its missions landed.|A Greek god of the sun and music.
+VIETNAM|Which war led to large protests in the United States in the late 1960s?|American combat troops left in 1973.|Its capital is Hanoi.
+WOODSTOCK|Which 1969 New York music festival became a symbol of the decade?|It was held on a dairy farm.|A small yellow bird in Peanuts has this name.
+NIXON|Which president resigned in 1974?|He left during the Watergate scandal.|His first name was Richard.
+WATERGATE|What scandal began with a break-in at Democratic offices in 1972?|Tapes showed the president's part in a cover-up.|It is named for a Washington building complex.
+CARTER|Which former peanut farmer from Georgia became president?|He was elected in 1976.|His first name was Jimmy.
+REAGAN|Which president said "Mr. Gorbachev, tear down this wall"?|He spoke in Berlin in 1987.|He was once a Hollywood actor.
+BERLIN|Which city was divided by a famous wall until 1989?|The wall had stood since 1961.|The capital of Germany.
+CLINTON|Which president was impeached in 1998 and then acquitted by the Senate?|The Senate vote was in 1999.|His first name is Bill.
+OBAMA|Who became the first Black president of the United States?|He took office in 2009.|His first name is Barack.
+SUFFRAGE|What word means the right to vote, which women won nationally in 1920?|The Nineteenth Amendment secured it.|It sounds a bit like "suffer".
+ALASKA|What did the United States buy from Russia in 1867?|Critics mocked it as Seward's Folly.|It is now the largest state.
+HOOVER|Who was president when the stock market crashed in 1929?|Shantytowns were nicknamed for him.|A brand of vacuum cleaner.
+MAYFLOWER|Which ship brought the Pilgrims to America in 1620?|About 100 passengers were aboard.|A spring month plus a bloom.
+JAMESTOWN|What was the first permanent English settlement in America?|It was founded in Virginia in 1607.|A king's name plus "town".
 `);
 
-if (typeof module !== 'undefined') module.exports = { KID, ADULT };
+// US geography. Words alternate between the history bank and the geography bank for the player's level.
+const KID_GEO = parseBank(`
+ALASKA|Which state is the largest?|It is more than twice the size of Texas.|It is very cold and has many bears.
+HAWAII|Which state is made of islands in the Pacific Ocean?|It was the last state to join, in 1959.|People there say aloha.
+TEXAS|Which big state has a single star on its flag and is next to Mexico?|It is the second largest state.|Cowboys and the Lone Star.
+FLORIDA|Which state is a long peninsula in the southeast?|Water is on three sides of it.|Disney World is there.
+CALIFORNIA|Which state has the most people?|About one in nine Americans lives there.|Hollywood is there.
+PACIFIC|Which ocean is on the west coast?|It is the largest ocean on Earth.|Its name means peaceful.
+ATLANTIC|Which ocean is on the east coast?|It separates the Americas from Europe and Africa.|The Titanic sank in it.
+CANADA|Which country is north of the United States?|The two share a very long border.|Its flag has a maple leaf.
+MEXICO|Which country is south of the United States?|The Rio Grande forms part of the border.|Tacos come from there.
+MISSISSIPPI|Which great river flows from Minnesota down to Louisiana?|It splits the country into east and west.|It has four letter S's.
+COLORADO|Which river carved the Grand Canyon?|The water wore down the rock over millions of years.|A state with mountains has this name.
+ARIZONA|In which state is the Grand Canyon?|The canyon is about a mile deep.|Its name ends in "zona".
+ROCKIES|Which tall mountains run through the West?|They reach from New Mexico into Canada.|Think of stones.
+SUPERIOR|Which is the biggest of the Great Lakes?|The other Great Lakes are all smaller.|It means the best.
+NIAGARA|Which famous falls are between New York and Canada?|Boats take visitors close to the spray.|It starts with "Ni".
+YELLOWSTONE|Which national park has a geyser called Old Faithful?|It was the first national park.|A color plus a rock.
+EVERGLADES|Which big swampy area in Florida has many alligators?|Much of it is a national park.|It starts with "Ever".
+RUSHMORE|Which mountain has four presidents' faces carved on it?|It is in South Dakota.|It sounds like hurry plus extra.
+CHICAGO|Which big city in Illinois is called the Windy City?|It sits on Lake Michigan.|Its basketball team is the Bulls.
+BOSTON|What is the capital of Massachusetts?|It is one of the oldest cities in the country.|Its baseball team is the Red Sox.
+DENVER|Which Colorado city is a mile above sea level?|It is near the Rocky Mountains.|Its football team is the Broncos.
+AUSTIN|What is the capital of Texas?|It is near the middle of the state.|It rhymes with Boston.
+ATLANTA|What is the capital of Georgia?|It hosted the 1996 Olympics.|It sounds a little like an ocean.
+PHOENIX|What is the capital of Arizona?|It is very hot in summer.|A magic bird.
+HONOLULU|What is the capital of Hawaii?|It is on the island of Oahu.|It starts with "Hono".
+SEATTLE|Which Washington city has the Space Needle?|It is near Puget Sound.|Its football team is the Seahawks.
+DETROIT|Which Michigan city is famous for making cars?|It is nicknamed Motor City.|Its football team is the Lions.
+MIAMI|Which big Florida city is known for its beaches?|It is near the southern tip of the state.|Its basketball team is the Heat.
+NEVADA|In which state is Las Vegas?|Much of the state is desert.|Its name starts with "Ne".
+UTAH|Which state has the Great Salt Lake?|The lake is saltier than the ocean.|Four letters, starting with U.
+IDAHO|Which state is famous for potatoes?|It grows more potatoes than any other state.|Its capital is Boise.
+WISCONSIN|Which state is famous for cheese?|It makes more cheese than any other state.|Green Bay is there.
+VERMONT|Which state makes the most maple syrup?|Sap is collected from maple trees in early spring.|It is in New England and starts with V.
+MAINE|Which state is at the far northeast corner of the country?|It is famous for lobster.|It sounds like "main".
+MINNESOTA|Which state is called the Land of 10,000 Lakes?|The Mississippi River begins there.|Its football team is the Vikings.
+KENTUCKY|Which state holds a famous horse race called the Derby?|The race is run in Louisville.|It is also known for fried chicken.
+OREGON|Which state is between Washington and California?|Crater Lake is there.|A famous pioneer trail has this name.
+OHIO|Which state has a name with two letters O and four letters in all?|Its largest cities include Columbus and Cleveland.|It starts and ends with the same letter.
+LOUISIANA|In which state is New Orleans?|The Mississippi River reaches the sea there.|It is shaped a bit like a boot.
+MONTANA|Which state has Glacier National Park?|It borders Canada.|Its name means mountain in Spanish.
+TENNESSEE|In which state is Nashville?|It shares the Great Smoky Mountains with North Carolina.|It has two n's, two s's and four e's.
+MANHATTAN|Which New York City island has Central Park?|Many skyscrapers stand there.|It starts with "Man".
+`);
+
+const ADULT_GEO = parseBank(`
+MISSOURI|Which river is usually listed as the longest in the United States?|It flows from Montana to join the Mississippi near St. Louis.|A state has the same name.
+JUNEAU|What is the capital of Alaska?|No road connects it to the rest of North America.|It sounds like a month in summer plus "oh".
+SACRAMENTO|What is the capital of California?|It grew quickly during the Gold Rush.|Its basketball team is the Kings.
+ALBANY|What is the capital of New York State?|It sits on the Hudson River.|It starts with "Al".
+TALLAHASSEE|What is the capital of Florida?|It is in the northern panhandle region.|It starts like a word for high.
+ANNAPOLIS|Which Maryland city is home to the US Naval Academy?|It is also the state capital.|A woman's name plus the Greek word for city.
+RICHMOND|What is the capital of Virginia?|It was also the capital of the Confederacy.|The first part means wealthy.
+BOISE|What is the capital of Idaho?|The name comes from a French word for wooded.|It rhymes, roughly, with "noisy".
+HELENA|What is the capital of Montana?|It began as a gold mining camp.|A woman's name.
+DENVER|Which state capital is nicknamed the Mile High City?|A step of the Capitol marks one mile above sea level.|Its football team is the Broncos.
+AUSTIN|What is the capital of Texas?|It is known for live music.|A man's first name that is also an English car maker.
+NASHVILLE|What is the capital of Tennessee?|It is the home of the Grand Ole Opry.|It is called Music City.
+SPRINGFIELD|What is the capital of Illinois?|Abraham Lincoln lived there before he was president.|The Simpsons live in a town with this name.
+WYOMING|Which state has the fewest people?|It is one of the largest states by area.|Its name starts with "Wy".
+MAINE|Which state in the lower 48 borders only one other state?|Its only state neighbor is New Hampshire.|Famous for lobster.
+TEXAS|Which is the largest state in the lower 48?|Only Alaska is larger.|The Lone Star State.
+CALIFORNIA|Which state has the most people?|It has roughly 39 million residents.|The Golden State.
+SUPERIOR|Which is the largest of the Great Lakes?|It is also the deepest of the five.|It means better than others.
+MICHIGAN|Which Great Lake lies entirely inside the United States?|The other four are shared with Canada.|A state has the same name.
+ERIE|Which Great Lake is the shallowest?|Niagara River water flows out of it.|It sounds like "eerie".
+NIAGARA|Which falls lie on the border of New York and Ontario?|The river flows from Lake Erie to Lake Ontario.|It starts with "Ni".
+COLORADO|Which river carved the Grand Canyon?|It flows toward the Gulf of California.|A state has the same name.
+HOOVER|Which famous dam on the Colorado River created Lake Mead?|It was finished in the 1930s.|A president's name.
+TAHOE|Which deep mountain lake sits on the California and Nevada line?|It is known for very clear water.|Chevrolet sells an SUV with this name.
+POTOMAC|Which river flows past Washington, DC?|It separates the city from Virginia.|It starts with "Po".
+HUDSON|Which river runs along the west side of Manhattan?|It is named for an English explorer.|His first name was Henry.
+CHESAPEAKE|Which large bay is bordered by Maryland and Virginia?|It is the largest estuary in the United States.|It starts with "Chesa".
+ROCKIES|Which mountain range runs from New Mexico up into Canada?|The Continental Divide follows much of it.|Colorado's baseball team.
+APPALACHIANS|Which old mountain range runs through much of the eastern states?|A long hiking trail follows it.|Its long trail runs from Georgia to Maine.
+CASCADES|Which western range includes Mount Rainier and Mount St. Helens?|Many of its peaks are volcanoes.|A word for small waterfalls.
+WHITNEY|What is the highest mountain in the lower 48 states?|It is in California's Sierra Nevada.|A famous singer's last name was Houston, and this was her first.
+RAINIER|Which snowy volcano towers near Seattle and Tacoma?|It is the highest peak in Washington.|It sounds like "more rainy".
+YELLOWSTONE|Which was the first US national park?|It was established in 1872.|Old Faithful is there.
+YOSEMITE|Which California park is famous for El Capitan and Half Dome?|Glaciers shaped its valley.|A cartoon cowboy named Sam has it too.
+ZION|Which Utah national park is known for steep red canyon walls?|The Virgin River cut its main canyon.|Four letters, starting with Z.
+ACADIA|Which national park is on the coast of Maine?|Much of it is on Mount Desert Island.|It starts like "academy".
+EVERGLADES|Which vast wetland in southern Florida is home to alligators?|It is often called a river of grass.|It starts with "Ever".
+BADLANDS|Which South Dakota park is known for sharp, striped rock formations?|Many fossils have been found there.|The opposite of good, plus territory.
+RUSHMORE|On which South Dakota mountain are four presidents carved?|The faces were carved from 1927 to 1941.|It sounds like hurry plus extra.
+MOJAVE|Which desert covers much of southeastern California?|Death Valley lies at its northern side.|Joshua trees grow there.
+OZARKS|What are the highlands of Missouri and Arkansas called?|They are popular for lakes and caves.|A TV crime drama used a shorter form of this name.
+BERING|Which strait separates Alaska from Russia?|It is only about 55 miles wide at its narrowest.|It sounds like "bearing".
+MANHATTAN|Which island is the heart of New York City?|Central Park is on it.|A cocktail has this name.
+HAWAII|Which state is made of islands in the middle of the Pacific?|It became a state in 1959.|Aloha.
+PHOENIX|What is the capital of Arizona?|It is one of the hottest big cities in the country.|A bird that rises from ashes.
+ATLANTA|What is the capital of Georgia?|Its airport is one of the busiest in the world.|The 1996 Summer Olympics were there.
+`);
+
+if (typeof module !== 'undefined') module.exports = { KID, ADULT, KID_GEO, ADULT_GEO };

@@ -1,50 +1,47 @@
-// Rules of a two-computer match: whose turn it is, scoring, the shop, and how two copies of a match are merged.
+// Rules of a two-computer match: scoring, words, the shop, and how two copies of a match are merged.
+// Both players play at once. Each computer changes only its own player record; the creator moves the match on.
 // No drawing or networking here, so it can be tested on its own. The state is plain JSON.
 const Match = (() => {
   const G = typeof Golf !== 'undefined' ? Golf : require('./engine.js');
-  const WRONG_MAX = 4, HINTS = 2;
+  const WRONG_MAX = 4, HINTS = 2, MISS_WAIT = 10;
 
-  const blank = () => ({ strokes: 0, hits: 0, done: false, holed: false, usedCheat: false, phase: 'shop', timer: 0, cut: false, ready: false, ball: null, word: null, used: [], wrong: 0, hints: 0, heading: 0, power: 0, putt: false, club: null, lie: 'tee', say: ['', ''] });
-  const newPlayer = ({ name, level, look }) => ({ rev: 1, name, level, look, streak: 0, gold: G.PURSE, tier: 0, cheats: 0, card: [], missed: [], last: null, fx: [0, ''], ...blank() });
-  const newMatch = (id, creator) => ({ id, rev: 1, phase: 'lobby', holeNo: -1, course: [], turn: 0, first: 0, decks: { kid: [], adult: [] }, players: [newPlayer(creator)] });
+  const blank = () => ({ strokes: 0, hits: 0, done: false, holed: false, usedCheat: false, phase: 'shop', timer: 0, cut: false, ready: false, ball: null, word: null, used: [], wrong: 0, hints: 0, heading: 0, power: 0, putt: false, club: null, lie: 'tee', say: ['', ''], wait: 0, until: 0 });
+  const newPlayer = ({ name, level, look }) => ({ rev: 1, name, level, look, streak: 0, gold: G.PURSE, tier: 0, cheats: 0, card: [], missed: [], last: null, fx: [0, ''], decks: { h: [], g: [] }, topic: 'h', ...blank() });
+  const newMatch = (id, creator) => ({ id, rev: 1, phase: 'lobby', holeNo: -1, course: [], players: [newPlayer(creator)] });
 
   const touch = (s, p) => { s.players[p].rev++; }, share = s => { s.rev++; };
 
   // First shop visit of a new match (also used for "play again").
   function openShop(s, rand = Math.random) {
-    s.phase = 'shop'; s.holeNo = -1; s.course = G.drawCourse(rand); s.turn = s.first = 0; s.decks = { kid: [], adult: [] };
+    s.phase = 'shop'; s.holeNo = -1; s.course = G.drawCourse(rand);
     s.players.forEach((q, p) => { const rev = q.rev, fx = q.fx; s.players[p] = { ...newPlayer(q), rev: rev + 1, fx }; }); share(s);
   }
   function join(s, guest, rand) { s.players[1] = newPlayer(guest); openShop(s, rand); }
 
   function startHole(s, hole) {
-    s.holeNo++; s.phase = 'play'; s.turn = s.first;
-    s.players.forEach((q, p) => { Object.assign(q, blank(), { phase: p === s.turn ? 'start' : 'wait' }); const x = p ? 1.4 : -1.4; q.ball = { ...G.newBall(hole), x, y: hole.groundY(x, 0) }; touch(s, p); }); share(s);
+    s.holeNo++; s.phase = 'play';
+    s.players.forEach((q, p) => { const x = p ? 1.4 : -1.4; Object.assign(q, blank(), { phase: 'start', ball: { ...G.newBall(hole), x, y: hole.groundY(x, 0) } }); touch(s, p); }); share(s);
   }
 
-  function drawWord(s, level, size, rand = Math.random) {
-    let d = s.decks[level];
-    if (!d.length) { d = s.decks[level] = Array.from({ length: size }, (_, i) => i); for (let i = d.length - 1; i > 0; i--) { const j = rand() * (i + 1) | 0;[d[i], d[j]] = [d[j], d[i]]; } }
-    share(s); return { lv: level, i: d.pop() };
+  // Words come from a history pile and a geography pile in turn. sizes is { h, g }.
+  function drawWord(q, level, sizes, rand = Math.random) {
+    const t = q.topic; q.topic = t === 'h' ? 'g' : 'h';
+    let d = q.decks[t];
+    if (!d.length) { d = q.decks[t] = Array.from({ length: sizes[t] }, (_, i) => i); for (let i = d.length - 1; i > 0; i--) { const j = rand() * (i + 1) | 0;[d[i], d[j]] = [d[j], d[i]]; } }
+    return { lv: level, t, i: d.pop() };
   }
 
-  // The turn is over: after every hit and after a missed word. A player who has holed out is skipped.
-  function pass(s) {
-    const p = s.turn, o = 1 - p, next = !s.players[o].done ? o : !s.players[p].done ? p : -1;
-    if (next < 0) return false;
-    if (next !== p) { s.players[p].phase = s.players[p].done ? 'done' : 'wait'; touch(s, p); }
-    s.turn = next; s.players[next].phase = 'start'; touch(s, next); share(s); return true;
-  }
+  const holeDone = s => s.phase === 'play' && s.players.every(q => q.done);
 
   function finish(s, p, holed, par) {
     const q = s.players[p]; q.strokes = Math.min(q.strokes, G.CAP); q.done = true; q.holed = holed; q.phase = 'done'; q.hits = 0; if (holed && q.ball) q.ball.gone = true;
     const pay = G.goldFor(q.strokes, par, holed); q.gold += pay; q.last = { pay, extra: 0, name: G.scoreName(q.strokes, par, holed), strokes: q.strokes }; q.card.push({ s: q.strokes, g: pay }); touch(s, p);
   }
 
-  // Both players are in. Fewer strokes earns the bonus and the first turn on the next hole.
+  // Both players are in. Fewer strokes earns the bonus.
   function endHole(s) {
     const score = q => q.holed ? q.strokes : G.CAP + 1, [a, b] = s.players.map(score);
-    if (a !== b) { const w = a < b ? 0 : 1, q = s.players[w]; q.gold += G.FIRST; q.last.extra = G.FIRST; q.card[q.card.length - 1].g += G.FIRST; s.first = w; }
+    if (a !== b) { const w = a < b ? 0 : 1, q = s.players[w]; q.gold += G.FIRST; q.last.extra = G.FIRST; q.card[q.card.length - 1].g += G.FIRST; }
     s.phase = s.holeNo >= G.ROUND - 1 ? 'final' : 'shop';
     s.players.forEach((q, p) => { q.phase = 'shop'; q.ready = false; q.say = ['', '']; touch(s, p); }); share(s);
   }
@@ -72,8 +69,10 @@ const Match = (() => {
 
   // What the other computer sends is shown on screen, so names, colors and levels are checked first.
   const hex = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
-  const profile = o => ({ name: String(o?.name || '').trim().slice(0, 12) || 'Player', level: o?.level === 'adult' ? 'adult' : 'kid', look: { main: hex(o?.look?.main) ? o.look.main : '#ffffff', stripe: hex(o?.look?.stripe) ? o.look.stripe : null } });
+  const STYLES = ['solid', 'stripe', 'gradient', 'halves', 'dots', 'swirl'];
+  const look = o => { const main = hex(o?.main) ? o.main : '#ffffff', second = hex(o?.stripe) ? o.stripe : null; let style = STYLES.includes(o?.style) ? o.style : second ? 'stripe' : 'solid'; if (!second) style = 'solid'; return { main, stripe: style === 'solid' ? null : second, style }; };
+  const profile = o => ({ name: String(o?.name || '').trim().slice(0, 12) || 'Player', level: o?.level === 'adult' ? 'adult' : 'kid', look: look(o?.look) });
 
-  return { WRONG_MAX, HINTS, newPlayer, newMatch, openShop, join, startHole, drawWord, pass, finish, endHole, total, trailing, items, buy, bothReady, merge, profile, touch, share };
+  return { WRONG_MAX, HINTS, MISS_WAIT, STYLES, newPlayer, newMatch, openShop, join, startHole, drawWord, holeDone, finish, endHole, total, trailing, items, buy, bothReady, merge, profile, touch, share };
 })();
 if (typeof module !== 'undefined') module.exports = Match;

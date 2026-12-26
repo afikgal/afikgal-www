@@ -1,7 +1,7 @@
 // Connects the two computers through the free PeerJS broker. The creator listens, the other player connects,
 // and both keep retrying after a refresh, a sleeping laptop or lost Wi-Fi.
 const Net = (() => {
-  const PREFIX = 'afikgal-historylinks-', QUIET = 12000;
+  const PREFIX = 'afikgal-historylinks2-', QUIET = 12000;
   const options = () => window.HL_PEER_OPTIONS || {};
   let peer = null, conn = null, seen = 0, beat = 0, retry = 0, cfg = null, dead = true, tries = 0;
 
