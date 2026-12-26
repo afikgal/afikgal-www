@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>History links</title>
-<meta name="claude:search" content="A two-player split-screen 3D golf game with US history questions. Before every shot, each player solves a hangman-style word that answers a history question, then drags back to aim and hit. Each player picks a ball color, with an optional stripe in a second color, but no green. Three random holes, written clues and letter hints, a one-line explanation of each answer, golf scoring that pays gold, and a shop with better balls and a cheat. Realistic green golf course look with white scoreboard panels. Also: golf trivia, history hangman, educational mini golf for grade 5.">
+<meta name="claude:search" content="A two-player 3D golf game with US history questions, played on two computers by sending a link. Players take turns: solve a hangman-style word by typing letters, then aim with the arrow keys and hold Space to hit, or drag with the mouse or a finger. The waiting player watches live. Three random holes, clues and letter hints, golf scoring that pays gold, and a shop with better balls and a cheat. Also: golf trivia, history hangman, educational mini golf for grade 5.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
 <style>
@@ -18,17 +18,17 @@ button:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #bar{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 6px 0 16px;background:var(--deep);color:#fff}
 #bar h2{font-size:20px;white-space:nowrap}#bar span{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:520px){#bar h2{display:none}#bar span{white-space:normal;font-size:13px;line-height:1.25;padding:4px 0}#bar button{white-space:nowrap}}
 #bar button{background:none;font-weight:600;font-size:14px;padding:8px 10px}
 #stage{position:relative;overflow:hidden;background:#9fc4dd}
 #stage>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-#halves{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;pointer-events:none}
-#stage.stack #halves{grid-template-columns:none;grid-template-rows:repeat(2,minmax(0,1fr))}
+#halves{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);pointer-events:none}
 .half{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .half.b{--p:#1d57b8}
 </style></head><body>
-<div id="bar"><h2>History links</h2><span id="where">Two players, three holes, one screen</span><button id="mute" aria-pressed="false">Sound on</button></div>
+<div id="bar"><h2>History links</h2><span id="where">Two players, two computers, three holes</span><button id="leave" hidden>Leave game</button><button id="mute" aria-pressed="false">Sound on</button></div>
 <main id="stage">
-<canvas id="gl" aria-label="3D golf course, split into one view for each player"></canvas>
+<canvas id="gl" aria-label="3D golf course"></canvas>
 <div id="halves" hidden></div>
 <style>
 #start,#final{position:absolute;inset:0;overflow:auto;display:grid;align-items:end;padding:16px;background:linear-gradient(#10301f00 20%,#10301fb0)}
@@ -53,14 +53,17 @@ fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;g
 .sw .on{box-shadow:0 0 0 2px #eef3ea,0 0 0 5px var(--p)}.sw label:focus-within{outline:3px solid #e8a200;outline-offset:2px}
 .note{margin:0;font-size:14px;font-weight:600;color:var(--red)}.note:empty{display:none}
 #go{font-size:20px;min-height:54px}
+#link{font-size:16px}#codeshow{font-size:36px;letter-spacing:.12em}#invite p{margin:8px 0 0}
+#code{text-transform:uppercase}#code::placeholder{text-transform:none;font-size:14px}
 #msg{font-weight:700;color:var(--red)}
 </style>
 <section id="start"><form id="setup" autocomplete="off">
-<div><h1>History links</h1><p>Solve a history word with no hints and you get two hits. Use a clue or a letter hint and you get one. Miss it and you get another word. The most gold after three holes wins.</p></div>
-<div class="two">
-<fieldset><label>Player 1<input type="text" id="name0" maxlength="12" value="Player 1"></label><div class="seg"><label><input type="radio" name="lv0" id="kid0" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv0" id="adult0" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball0"></div><p class="note" id="note0" role="status"></p><p class="keys">Touch or mouse on your half. Keys: W A S D and Space, E for a hint, Q to cheat.</p></fieldset>
-<fieldset class="b"><label>Player 2<input type="text" id="name1" maxlength="12" value="Player 2"></label><div class="seg"><label><input type="radio" name="lv1" id="kid1" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv1" id="adult1" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball1"></div><p class="note" id="note1" role="status"></p><p class="keys">Touch or mouse on your half. Keys: arrows and Enter, . for a hint, / to cheat.</p></fieldset>
+<div><h1>History links</h1><p>Two players, each on their own computer, take turns. Solve a history word with no hints and you get two hits. Use a clue or a letter hint and you get one. Miss it and the turn passes. The most gold after three holes wins.</p></div>
+<div class="two" id="you">
+<fieldset><label>Your name<input type="text" id="name" maxlength="12"></label><div class="seg"><label><input type="radio" name="lv" id="kid" value="kid" checked><span>Kid questions</span></label><label><input type="radio" name="lv" id="adult" value="adult"><span>Adult questions</span></label></div><div class="ball" id="ball0"></div><p class="note" id="note" role="status"></p></fieldset>
+<fieldset class="b"><p class="keys"><b>Controls.</b> Type letters to answer. 1 is a hint, 2 is a cheat. Left and right arrows aim. Hold Space for power and let go to hit. Mouse and touch work too.</p><label id="codebox">Game code from your friend<input type="text" id="code" maxlength="5" autocapitalize="characters" spellcheck="false" placeholder="Leave empty to start a game"></label></fieldset>
 </div>
+<div id="invite" hidden><h2>Send this to the other player</h2><p><input type="text" id="link" readonly aria-label="Invite link"></p><p>Or tell them the code <b class="num" id="codeshow"></b></p><p><button type="button" id="copy">Copy link</button></p></div>
 <p id="msg" role="alert" hidden></p>
 <button id="go" disabled>Loading the course</button>
 <p class="keys">History facts checked against <a href="https://openstax.org/details/books/us-history">OpenStax US History</a> and Wikipedia.</p>
@@ -71,7 +74,7 @@ fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;g
 .map{position:absolute;right:8px;top:48px;border-radius:6px;opacity:.94}
 .toast{position:absolute;left:10px;right:96px;top:62px;font:700 24px/1.1 'Zilla Slab',Georgia,serif;color:#fff;text-shadow:0 1px 5px #06180e,0 0 2px #06180e}
 .toast small{display:block;font:600 15px/1.35 'Public Sans',sans-serif;margin-top:4px}
-.sheet{position:relative;z-index:1;pointer-events:auto;background:var(--paper);padding:12px 12px 14px;border-top:5px solid var(--p);max-height:calc(100% - 44px);overflow:auto}
+.sheet{position:relative;z-index:1;pointer-events:auto;width:100%;max-width:760px;margin:0 auto;background:var(--paper);padding:12px 12px 14px;border-top:5px solid var(--p);max-height:calc(100% - 44px);overflow:auto}
 .ask{display:grid;gap:9px}
 .ask p{margin:0;font-size:17px;font-weight:600;line-height:1.3}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
@@ -84,7 +87,7 @@ fieldset{position:relative}fieldset>label{margin-right:76px}.ball{display:grid;g
 .letters .hint{grid-column:span 2;background:var(--p);color:#fff;font:700 13px/1 'Public Sans',sans-serif;white-space:nowrap}.letters .hint:disabled{background:#eff2ec;color:#66756a;opacity:1}
 .ask .clue{font-weight:400;font-size:15px;background:#fff3c4;border-radius:6px;padding:6px 10px}
 .why{display:grid;gap:10px}.ask .why p{font-weight:400;font-size:17px}.why button{background:var(--p)}
-.letters button.cur{box-shadow:inset 0 0 0 3px var(--p)}
+.watch{font-weight:700;color:var(--p)}.letters button:disabled:not(.ok):not(.no){opacity:.7}
 .letters button.ok{background:#1f7a3d;color:#fff;opacity:1}.letters button.no{background:none;color:#8b988d;text-decoration:line-through;opacity:1}
 .aim{padding:10px 12px;display:flex;gap:10px;align-items:center;background:linear-gradient(#06180e00,#06180ecc);color:#fff}
 .aim div{flex:1;font-size:15px;text-shadow:0 1px 3px #06180e}.aim b{display:block;font:700 22px/1.1 'Zilla Slab',Georgia,serif}
@@ -109,9 +112,12 @@ td.u{color:var(--red);font-weight:700}
 <section id="final" hidden><div><div><h1 id="won"></h1><p id="how"></p></div><div class="sums" id="sums"></div><div class="scroll"><table id="table"></table></div><div id="words"></div><button id="again">Play again</button></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="questions.js"></script>
 <script src="engine.js"></script>
 <script src="balls.js"></script>
 <script src="scene.js"></script>
+<script src="match.js"></script>
+<script src="net.js"></script>
 <script src="game.js"></script>
 </body></html>
